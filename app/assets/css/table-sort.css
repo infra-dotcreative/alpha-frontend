@@ -1,0 +1,35 @@
+.table-sortable thead th.th-sortable {
+    position: relative;
+    padding-right: 1.75rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* seta para cima e seta para baixo */
+.table-sortable thead th.th-sortable::before,
+.table-sortable thead th.th-sortable::after {
+    content: '';
+    position: absolute;
+    right: .6rem;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    opacity: .3;
+}
+.table-sortable thead th.th-sortable::before {
+    top: calc(50% - 7px);
+    border-bottom: 5px solid currentColor;
+}
+.table-sortable thead th.th-sortable::after {
+    top: calc(50% + 2px);
+    border-top: 5px solid currentColor;
+}
+
+/* hover e estado ativo */
+.table-sortable thead th.th-sortable:hover::before,
+.table-sortable thead th.th-sortable:hover::after { opacity: .6; }
+
+.table-sortable thead th.th-sortable[data-sort="asc"]::before,
+.table-sortable thead th.th-sortable[data-sort="desc"]::after {
+    opacity: 1;
+    color: var(--tblr-primary);
+}

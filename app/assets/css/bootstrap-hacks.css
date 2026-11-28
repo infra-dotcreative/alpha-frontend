@@ -1,0 +1,89 @@
+.form-label {
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    color: #999;
+    font-size: 11px;
+}
+
+/* --- *-xs --- */
+/* assets/css/tabler-xs.css */
+
+/* assets/css/tabler-xs.css */
+
+:root {
+    --app-xs-height: 1.75rem;      /* 28px, ajuste aqui para mudar tudo */
+    --app-xs-padding-x: 0.5rem;
+    --app-xs-font-size: 0.6875rem; /* 11px */
+}
+
+/* Botão */
+.btn-xs {
+    --tblr-btn-padding-x: var(--app-xs-padding-x);
+    --tblr-btn-padding-y: 0;
+    --tblr-btn-font-size: var(--app-xs-font-size);
+    --tblr-btn-line-height: 1.25;
+    --tblr-btn-border-radius: var(--tblr-border-radius-sm);
+
+    box-sizing: border-box;
+    min-height: var(--app-xs-height);
+    height: var(--app-xs-height);
+}
+
+/* Inputs e selects */
+.form-control-xs,
+.form-select-xs {
+    box-sizing: border-box;
+    min-height: var(--app-xs-height);
+    height: var(--app-xs-height);
+    padding: 0 var(--app-xs-padding-x);
+    font-size: var(--app-xs-font-size);
+    line-height: 1.25;
+    border-radius: var(--tblr-border-radius-sm);
+}
+
+/* Input group: use a classe .input-group-xs no container */
+.input-group-xs > .form-control,
+.input-group-xs > .form-select,
+.input-group-xs > .btn,
+.input-group-xs > .input-group-text {
+    box-sizing: border-box;
+    min-height: var(--app-xs-height);
+    height: var(--app-xs-height);
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: var(--app-xs-padding-x);
+    padding-right: var(--app-xs-padding-x);
+    font-size: var(--app-xs-font-size);
+    line-height: 1.25;
+}
+
+/* Select dentro do input-group precisa de espaço para a setinha */
+.input-group-xs > .form-select {
+    padding-right: 1.5rem;
+}
+
+/* --- "setinha" no selects --- */
+/* assets/css/tabler-select.css */
+
+.form-select {
+    --app-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23667382' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M8 9l4 -4l4 4'/%3e%3cpath d='M16 15l-4 4l-4 -4'/%3e%3c/svg%3e");
+
+    background-image: var(--app-select-arrow);
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1rem 1rem;
+    padding-right: 2rem; /* abre espaço para o ícone não ficar sobre o texto */
+    appearance: none;
+}
+
+/* Tema escuro: stroke mais claro */
+[data-bs-theme="dark"] .form-select {
+    --app-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a6b0bc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M8 9l4 -4l4 4'/%3e%3cpath d='M16 15l-4 4l-4 -4'/%3e%3c/svg%3e");
+}
+
+/* Ajuste para o tamanho xs que criamos antes */
+.form-select-xs {
+    background-size: 0.875rem 0.875rem;
+    background-position: right 0.375rem center;
+    padding-right: 1.5rem;
+}
