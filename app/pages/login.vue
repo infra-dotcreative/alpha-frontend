@@ -33,7 +33,7 @@ const validarEmail = () => {
 }
 
 const iniciarEspera = () => {
-  espera.value = 30
+  espera.value = (60*5)
   clearInterval(timer)
   timer = setInterval(() => {
     if (--espera.value <= 0) clearInterval(timer)
@@ -175,7 +175,7 @@ const entrar = async () => {
               <div v-if="erroDe('codigo')" class="text-danger small mt-1">{{ erroDe('codigo') }}</div>
               <button type="button" class="btn btn-link p-0 mt-2"
                       :disabled="espera > 0 || carregando" @click="escolherCodigo">
-                {{ espera > 0 ? `Reenviar código em ${espera}s` : 'Reenviar código' }}
+                {{ espera > 0 ? `Reenviar código em ${(espera/60).toFixed(2)} minutos` : 'Reenviar código' }}
               </button>
             </div>
 

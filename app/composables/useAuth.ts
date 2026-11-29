@@ -78,7 +78,7 @@ export const useAuth = () => {
     }
 
     const solicitarCodigo = (email: string) =>
-        $fetch(`${apiBase}/api/core/users/get-temporary-auth-code?email=${email}`, { method: 'GET' })
+        $fetch(`${apiBase}/auth/temporary-auth-code?email=${email}`, { method: 'GET' })
 
     const processarLogin = (r: ApiResult<LoginData>, lembrar: boolean) => {
         const ok = r.success ?? r.isSuccess
@@ -88,17 +88,17 @@ export const useAuth = () => {
     }
 
     const entrarComSenha = async (email: string, senha: string, lembrar: boolean) => {
-        const r = await $fetch<ApiResult<LoginData>>(`${apiBase}/api/CORE/users/login`, {   // mantenha a sua rota real
+        const r = await $fetch<ApiResult<LoginData>>(`${apiBase}/auth/login`, {   // mantenha a sua rota real
             method: 'POST',
-            body: { login: email, password: senha, loginMethod: 1 },                                       // e os seus nomes de campo
+            body: { email: email, password: senha, loginMethod: 1 },                                       // e os seus nomes de campo
         })
         processarLogin(r, lembrar)
     }
 
     const entrarComCodigo = async (email: string, codigo: string, lembrar: boolean) => {
-        const r = await $fetch<ApiResult<LoginData>>(`${apiBase}/api/CORE/users/login`, {
+        const r = await $fetch<ApiResult<LoginData>>(`${apiBase}/auth/login`, {
             method: 'POST',
-            body: { login: email, password: codigo, loginMethod: 2 },
+            body: { email: email, password: codigo, loginMethod: 2 },
         })
         processarLogin(r, lembrar)
     }
